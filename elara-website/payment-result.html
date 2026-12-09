@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Payment status — Élara Nail Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --cream:#F6F0E5; --sand:#E9DCC8; --ink:#241C14; --ink-soft:#4A3E30; --rose:#A9707A; --rose-deep:#8C5A63; --white:#FFFCF6; --ease:cubic-bezier(.22,.9,.32,1); }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    min-height:100svh; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(120% 100% at 85% 10%, rgba(169,112,122,0.16), transparent 60%), var(--cream);
+    color:var(--ink); font-family:'Nunito',sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  .card{ background:var(--white); border-radius:28px; padding:44px 40px; max-width:520px; width:100%; box-shadow:0 30px 60px -25px rgba(36,28,20,0.35); }
+  .brand{ font-family:'Playfair Display',serif; font-weight:600; font-size:20px; letter-spacing:0.04em; margin-bottom:30px; display:block; }
+  .brand em{ color:var(--rose); }
+  h1{ font-family:'Playfair Display',serif; font-weight:600; font-size:34px; line-height:1.1; margin-bottom:14px; }
+  p{ color:var(--ink-soft); font-size:16px; line-height:1.7; margin-bottom:14px; }
+  dl{ margin:24px 0; border-top:1px solid rgba(36,28,20,0.1); }
+  dl div{ display:flex; justify-content:space-between; gap:20px; padding:12px 0; border-bottom:1px solid rgba(36,28,20,0.1); font-size:15px; }
+  dt{ color:var(--ink-soft); font-weight:600; } dd{ font-weight:800; text-align:right; }
+  .btn{ display:inline-flex; background:var(--rose); color:var(--white); padding:15px 28px; border-radius:100px; font-weight:800; font-size:15px; text-decoration:none; margin-top:8px; transition:background .3s var(--ease), transform .3s var(--ease); }
+  .btn:hover{ background:var(--rose-deep); transform:translateY(-2px); }
+  .btn:focus-visible{ outline:2px solid var(--rose-deep); outline-offset:3px; }
+  .btn.ghost{ background:var(--ink); }
+  .spinner{ width:28px; height:28px; border-radius:50%; border:3px solid var(--sand); border-top-color:var(--rose); animation:spin 0.9s linear infinite; margin-bottom:22px; }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  @media (prefers-reduced-motion: reduce){ .spinner{ animation-duration:3s; } }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<main class="card" aria-live="polite">
+  <a class="brand" href="/">ÉLARA <em>nails</em></a>
+
+  <section id="checking">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Checking your payment…</h1>
+    <p>This takes a few seconds. Please don't close this page.</p>
+  </section>
+
+  <section id="paid" hidden>
+    <h1>You're booked in.</h1>
+    <p>Your deposit has been received. I'll message you on the number you gave to confirm your exact time.</p>
+    <dl id="summary"></dl>
+    <a class="btn" href="/">Back to the site</a>
+  </section>
+
+  <section id="failed" hidden>
+    <h1>The payment didn't go through.</h1>
+    <p id="failedText">You haven't been charged for this booking. You can go back and try again with Khalti or eSewa.</p>
+    <a class="btn" href="/#book">Try again</a>
+    <a class="btn ghost" href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener">Message on Instagram</a>
+  </section>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const show = id => { ['checking','paid','failed'].forEach(s => $(s).hidden = s !== id); };
+  const params = new URLSearchParams(location.search);
+
+  function row(k, v){ const d = document.createElement('div'); const a = document.createElement('dt'); const b = document.createElement('dd'); a.textContent = k; b.textContent = v; d.append(a, b); $('summary').appendChild(d); }
+
+  (async function(){
+    if(location.hash === '#failed' || (!params.get('pidx') && !params.get('data'))){ show('failed'); return; }
+
+    // Khalti sends back a status; anything other than Completed means it wasn't paid.
+    if(params.get('pidx') && params.get('status') && params.get('status') !== 'Completed'){
+      if(params.get('status') === 'User canceled') $('failedText').textContent = 'You cancelled the payment, so nothing was charged. You can go back and try again.';
+      show('failed'); return;
+    }
+
+    const key = 'elara_notified_' + (params.get('pidx') || params.get('data') || '').slice(0, 40);
+    let alreadyNotified = false;
+    try{ alreadyNotified = !!sessionStorage.getItem(key); }catch(_){}
+
+    const q = new URLSearchParams();
+    ['pidx','purchase_order_id','data'].forEach(k => params.get(k) && q.set(k, params.get(k)));
+    if(!alreadyNotified) q.set('notify','1');
+
+    try{
+      const res = await fetch('/.netlify/functions/pay-verify?' + q.toString());
+      const out = await res.json();
+      if(!res.ok || !out.paid){ show('failed'); return; }
+      try{ sessionStorage.setItem(key, '1'); }catch(_){}
+
+      let b = {};
+      try{ b = JSON.parse(sessionStorage.getItem('elara_booking') || '{}'); }catch(_){}
+      if(b.service) row('Service', b.service);
+      if(b.date) row('Date', new Date(b.date + 'T00:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' }));
+      if(b.slot) row('Time of day', b.slot);
+      row('Deposit paid', 'Rs ' + Number(out.amount).toLocaleString('en-IN'));
+      row('Booking reference', out.orderId || b.orderId || '—');
+      if(out.reference) row('Payment reference', out.reference);
+      show('paid');
+    }catch(e){
+      $('failedText').textContent = "We couldn't confirm the payment just now. If money left your account, message me on Instagram with a screenshot and I'll sort it out.";
+      show('failed');
+    }
+  })();
+</script>
+</body>
+</html>

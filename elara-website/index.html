@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Élara Nail Art — Home-Service Nail Artistry in Lalitpur</title>
+<meta name="description" content="Custom press-ons, Gel-X, and gel extensions — brought to your door across Lalitpur. Book Élara Nail Art on Instagram.">
+
+<!-- Link preview / thumbnail tags (Messenger, WhatsApp, Facebook, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Élara Nail Art — Home-Service Nail Artistry in Lalitpur">
+<meta property="og:description" content="Custom press-ons, Gel-X, and gel extensions — brought to your door across Lalitpur. Book Élara Nail Art on Instagram.">
+<meta property="og:image" content="assets/og-thumbnail.jpg">
+<!-- IMPORTANT: once your site is live on Netlify, replace the og:url and og:image below with the FULL link, e.g. https://your-site-name.netlify.app/assets/og-thumbnail.jpg — relative paths don't always work for link previews. -->
+<meta property="og:url" content="">
+
+<!-- Same tags for Twitter/X previews -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Élara Nail Art — Home-Service Nail Artistry in Lalitpur">
+<meta name="twitter:description" content="Custom press-ons, Gel-X, and gel extensions — brought to your door across Lalitpur.">
+<meta name="twitter:image" content="assets/og-thumbnail.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F0E5;
+    --sand:#E9DCC8;
+    --sand-deep:#DCCBAF;
+    --ink:#241C14;
+    --ink-soft:#4A3E30;
+    --rose:#A9707A;
+    --rose-deep:#8C5A63;
+    --gold:#A68A5B;
+    --white:#FFFCF6;
+    --shadow: 0 30px 60px -25px rgba(36,28,20,0.35);
+    --ease: cubic-bezier(.22,.9,.32,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--rose); color:var(--white);}
+
+  h1,h2,h3,.serif{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+    color:var(--ink);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Loader ---------- */
+  #loader{
+    position:fixed; inset:0; z-index:999;
+    background:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:22px;
+    transition:opacity .8s var(--ease), visibility .8s var(--ease);
+  }
+  #loader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .loader-mark{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:15px;
+    letter-spacing:0.28em;
+    color:var(--sand);
+    text-transform:uppercase;
+  }
+  .loader-bar{
+    width:200px; height:1px; background:rgba(233,220,200,0.25); position:relative; overflow:hidden;
+  }
+  .loader-bar span{
+    position:absolute; left:0; top:0; height:100%; width:0%;
+    background:var(--rose);
+    animation:loadbar 1.8s var(--ease) forwards;
+  }
+  @keyframes loadbar{ to{width:100%;} }
+  .loader-word{
+    font-size:12px; letter-spacing:0.1em; color:rgba(246,240,229,0.55); text-transform:uppercase; height:16px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    padding:22px 0;
+    transition:background .4s var(--ease), padding .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  header.scrolled{
+    background:rgba(246,240,229,0.86);
+    backdrop-filter:blur(14px);
+    padding:14px 0;
+    box-shadow:0 1px 0 rgba(36,28,20,0.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo-word{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:0.04em;
+  }
+  .logo-word .accent{ color:var(--rose); font-style:italic; }
+  .nav-links{
+    display:flex; align-items:center; gap:36px;
+    font-size:15px; font-weight:600;
+  }
+  .nav-links a{
+    position:relative; padding-bottom:3px;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0%;
+    background:var(--rose); transition:width .35s var(--ease);
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--white);
+    padding:11px 22px; border-radius:100px;
+    font-size:14px; font-weight:700;
+    transition:transform .35s var(--ease), background .35s var(--ease);
+  }
+  .nav-cta:hover{ transform:translateY(-2px); background:var(--rose-deep); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:120px;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 100% at 85% 10%, rgba(169,112,122,0.16), transparent 60%),
+      radial-gradient(90% 80% at 10% 90%, rgba(166,138,91,0.14), transparent 55%),
+      var(--cream);
+  }
+  #hero-canvas{
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+  }
+  .hero-eyebrow{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--rose-deep);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 84px);
+    max-width:15ch;
+  }
+  .hero-sub{
+    margin-top:26px;
+    font-size:clamp(16px,1.7vw,19px);
+    color:var(--ink-soft);
+    max-width:46ch;
+    line-height:1.6;
+  }
+  .hero-actions{
+    margin-top:38px;
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+  }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--rose);
+    color:var(--white);
+    padding:17px 30px;
+    border-radius:100px;
+    font-weight:800; font-size:15.5px;
+    box-shadow:0 18px 36px -14px rgba(140,90,99,0.55);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease), background .4s var(--ease);
+  }
+  .btn-primary:hover{ transform:translateY(-3px); background:var(--rose-deep); box-shadow:0 22px 40px -12px rgba(140,90,99,0.6); }
+  .btn-primary svg{ width:17px; height:17px; }
+  .hero-note{
+    font-size:14px; color:var(--ink-soft); font-weight:600;
+  }
+  .hero-scroll{
+    position:absolute; bottom:34px; left:32px; z-index:2;
+    display:flex; align-items:center; gap:10px;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:700;
+  }
+  .hero-scroll .line{
+    width:34px; height:1px; background:var(--gold);
+    position:relative; overflow:hidden;
+  }
+  .hero-scroll .line::after{
+    content:''; position:absolute; left:-100%; top:0; height:100%; width:100%;
+    background:var(--rose);
+    animation:scrollline 2.4s var(--ease) infinite;
+  }
+  @keyframes scrollline{
+    0%{left:-100%;} 50%{left:0;} 100%{left:100%;}
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee{
+    border-top:1px solid rgba(36,28,20,0.1);
+    border-bottom:1px solid rgba(36,28,20,0.1);
+    background:var(--ink);
+    overflow:hidden;
+    padding:18px 0;
+  }
+  .marquee-track{
+    display:flex; width:max-content;
+    animation:scroll-x 26s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--sand);
+    white-space:nowrap;
+    padding:0 26px;
+    display:flex; align-items:center; gap:26px;
+  }
+  .marquee-track span::after{
+    content:'✦'; color:var(--rose); font-style:normal; font-size:12px;
+  }
+  @keyframes scroll-x{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---------- Section basics ---------- */
+  section{ padding:120px 0; position:relative; }
+  .eyebrow-tag{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:13px; font-weight:700; letter-spacing:0.06em;
+    color:var(--rose-deep); margin-bottom:18px;
+  }
+  .eyebrow-tag::before{
+    content:''; width:16px; height:1px; background:var(--rose-deep);
+  }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
+    margin-bottom:64px;
+  }
+  .section-head h2{ font-size:clamp(30px,3.6vw,46px); max-width:14ch; }
+  .section-head p{ max-width:34ch; color:var(--ink-soft); font-size:16px; line-height:1.65; padding-bottom:4px; }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- About ---------- */
+  .about{
+    background:var(--sand);
+    border-radius:36px;
+    margin:0 24px;
+    width:auto;
+  }
+  .about .wrap{ padding:100px 32px; }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+    align-items:center;
+  }
+  .about-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .about-visual img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 50%;
+    transform:scale(1.35);
+  }
+  .about-visual::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(200deg, rgba(169,112,122,0.16), rgba(36,28,20,0.1) 70%);
+    mix-blend-mode:multiply;
+  }
+  .about-copy .eyebrow-tag{ margin-bottom:20px; }
+  .about-copy h2{ font-size:clamp(30px,3.4vw,42px); margin-bottom:22px; }
+  .about-copy p{ color:var(--ink-soft); font-size:16.5px; line-height:1.75; max-width:52ch; }
+  .about-details{
+    display:flex; gap:34px; margin-top:38px; flex-wrap:wrap;
+  }
+  .about-detail{ display:flex; flex-direction:column; gap:6px; }
+  .about-detail .num{ font-family:'Playfair Display', serif; font-size:26px; color:var(--rose-deep); }
+  .about-detail .lab{ font-size:13px; color:var(--ink-soft); font-weight:700; }
+
+  /* ---------- Services ---------- */
+  .services-list{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .service-card{
+    position:relative;
+    background:var(--white);
+    border-radius:26px;
+    padding:38px 32px 34px;
+    box-shadow:var(--shadow);
+    transform:perspective(900px) rotateX(0deg) rotateY(0deg);
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+    will-change:transform;
+  }
+  .service-card:nth-child(2){ transform:perspective(900px) translateY(-18px); }
+  .service-card:hover{ box-shadow:0 40px 70px -30px rgba(36,28,20,0.4); }
+  .service-index{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--sand);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:24px;
+  }
+  .service-index svg{ width:24px; height:24px; color:var(--rose-deep); }
+  .service-card h3{ font-size:23px; margin-bottom:12px; }
+  .service-card p{ color:var(--ink-soft); font-size:15px; line-height:1.7; margin-bottom:22px; }
+  .service-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13.5px; font-weight:800; color:var(--rose-deep);
+  }
+  .service-tag svg{ width:14px; height:14px; transition:transform .3s var(--ease); }
+  .service-card:hover .service-tag svg{ transform:translateX(4px); }
+
+  /* ---------- Process ---------- */
+  .process{ background:var(--ink); color:var(--sand); border-radius:36px; margin:0 24px; }
+  .process .wrap{ padding:110px 32px; }
+  .process .section-head h2, .process .eyebrow-tag{ color:var(--sand); }
+  .process .eyebrow-tag::before{ background:var(--rose); }
+  .process .section-head p{ color:rgba(246,240,229,0.6); }
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    border-top:1px solid rgba(246,240,229,0.15);
+  }
+  .step{
+    padding:34px 26px 0 0;
+    border-right:1px solid rgba(246,240,229,0.15);
+  }
+  .step:last-child{ border-right:none; }
+  .step .step-num{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:15px; color:var(--rose);
+    margin-bottom:20px; display:block;
+  }
+  .step h3{ color:var(--sand); font-size:19px; margin-bottom:12px; }
+  .step p{ color:rgba(246,240,229,0.62); font-size:14.5px; line-height:1.65; }
+
+  /* ---------- Booking ---------- */
+  .book-grid{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:60px; align-items:start; }
+  .book-copy h2{ font-size:clamp(30px,3.6vw,46px); margin-bottom:20px; max-width:12ch; }
+  .book-copy p{ color:var(--ink-soft); font-size:16.5px; line-height:1.75; max-width:40ch; margin-bottom:18px; }
+  .deposit-note{
+    margin-top:30px; padding:22px 24px; border-radius:20px; background:var(--sand);
+    font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:42ch;
+  }
+  .deposit-note strong{ font-family:'Playfair Display', serif; font-size:24px; font-weight:600; color:var(--ink); display:block; margin-bottom:4px; }
+  .book-form{
+    background:var(--white); border-radius:28px; padding:40px 38px 36px;
+    box-shadow:var(--shadow); display:grid; grid-template-columns:1fr 1fr; gap:20px 18px;
+  }
+  .field{ display:flex; flex-direction:column; gap:7px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label, .field .legend{ font-size:13.5px; font-weight:700; color:var(--ink-soft); }
+  .field input, .field select, .field textarea{
+    font:inherit; font-size:15.5px; color:var(--ink);
+    padding:13px 15px; border-radius:14px;
+    border:1.5px solid rgba(36,28,20,0.16); background:var(--cream);
+    transition:border-color .25s var(--ease), background .25s var(--ease);
+    width:100%;
+  }
+  .field textarea{ resize:vertical; min-height:92px; line-height:1.5; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--rose-deep); background:var(--white); }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible{ outline:2px solid var(--rose-deep); outline-offset:2px; }
+  .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .pay-choice{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .pay-choice input{ position:absolute; opacity:0; pointer-events:none; }
+  .pay-choice label{
+    --brand:var(--rose);
+    display:flex; align-items:center; gap:12px; cursor:pointer;
+    padding:16px 18px; border-radius:16px; border:1.5px solid rgba(36,28,20,0.16);
+    background:var(--cream); font-size:17px; font-weight:800; color:var(--ink);
+    transition:border-color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .pay-choice .khalti{ --brand:#5C2D91; }
+  .pay-choice .esewa{ --brand:#4FA83A; }
+  .pay-choice label::before{
+    content:''; width:18px; height:18px; border-radius:50%; flex:none;
+    border:2px solid var(--brand); background:transparent;
+    transition:background .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .pay-choice input:checked + label{ border-color:var(--brand); background:var(--white); box-shadow:0 10px 24px -14px var(--brand); }
+  .pay-choice input:checked + label::before{ background:var(--brand); box-shadow:inset 0 0 0 3px var(--white); }
+  .pay-choice input:focus-visible + label{ outline:2px solid var(--rose-deep); outline-offset:3px; }
+  .form-foot{ grid-column:1 / -1; display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
+  .form-foot .btn-primary{ width:100%; justify-content:center; }
+  .btn-primary:disabled{ opacity:.6; cursor:progress; transform:none; }
+  .btn-primary:focus-visible, .nav-cta:focus-visible, .nav-links a:focus-visible{ outline:2px solid var(--rose-deep); outline-offset:3px; }
+  .form-error{ color:#9A2F3B; font-size:14.5px; font-weight:700; line-height:1.5; min-height:0; }
+  .form-error:empty{ display:none; }
+  .form-fine{ font-size:13px; color:var(--ink-soft); line-height:1.6; }
+
+  /* ---------- Gallery ---------- */
+  .gallery-head{ margin-bottom:48px; }
+  .gallery-scroll{
+    display:flex; gap:20px;
+    overflow-x:auto;
+    padding-bottom:20px;
+    scroll-snap-type:x proximity;
+    cursor:grab;
+  }
+  .gallery-scroll::-webkit-scrollbar{ height:6px; }
+  .gallery-scroll::-webkit-scrollbar-thumb{ background:var(--sand-deep); border-radius:10px; }
+  .gallery-tile{
+    flex:0 0 auto;
+    width:250px; height:320px;
+    border-radius:22px;
+    scroll-snap-align:start;
+    position:relative;
+    overflow:hidden;
+    transform:rotate(var(--tilt,0deg));
+    transition:transform .4s var(--ease);
+  }
+  .gallery-tile:hover{ transform:rotate(0deg) scale(1.02); }
+  .gallery-tile:nth-child(odd){ --tilt:-2deg; }
+  .gallery-tile:nth-child(even){ --tilt:2deg; margin-top:26px; }
+  .gallery-tile .fill{
+    position:absolute; inset:0;
+  }
+  .gallery-tile .fill svg{ position:absolute; inset:0; width:100%; height:100%; }
+
+  /* ---------- Area ---------- */
+  .area{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;
+  }
+  .area-map{
+    position:relative; aspect-ratio:1/1; max-width:420px;
+    border-radius:50%;
+    background:radial-gradient(circle at center, var(--white) 0%, var(--sand) 55%, var(--sand-deep) 100%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 0 0 1px rgba(36,28,20,0.08);
+  }
+  .area-ring{
+    position:absolute; border-radius:50%; border:1px dashed rgba(140,90,99,0.35);
+    animation:pulse-ring 4s ease-in-out infinite;
+  }
+  .area-ring.r1{ inset:18%; }
+  .area-ring.r2{ inset:34%; animation-delay:.6s; }
+  @keyframes pulse-ring{ 0%,100%{opacity:.5;} 50%{opacity:1;} }
+  .area-pin{
+    position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .area-pin svg{ width:34px; height:34px; color:var(--rose-deep); }
+  .area-pin span{ font-family:'Playfair Display', serif; font-size:19px; }
+  .area-copy p{ color:var(--ink-soft); font-size:16.5px; line-height:1.75; max-width:44ch; margin-bottom:26px; }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center;
+    background:
+      radial-gradient(80% 120% at 50% 0%, rgba(169,112,122,0.18), transparent 60%),
+      var(--sand);
+    border-radius:36px;
+    margin:0 24px;
+    padding:110px 32px;
+  }
+  .cta h2{ font-size:clamp(34px,5vw,58px); max-width:16ch; margin:0 auto 22px; }
+  .cta p{ color:var(--ink-soft); font-size:17px; max-width:40ch; margin:0 auto 36px; }
+
+  footer{ padding:70px 0 40px; }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:26px;
+    border-top:1px solid rgba(36,28,20,0.1);
+    padding-top:34px;
+  }
+  .footer-tag{ font-size:14px; color:var(--ink-soft); }
+  .footer-social{
+    display:flex; align-items:center; gap:14px;
+  }
+  .footer-social a{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--ink); color:var(--cream);
+    transition:transform .3s var(--ease), background .3s var(--ease);
+  }
+  .footer-social a:hover{ transform:translateY(-3px); background:var(--rose-deep); }
+  .footer-social svg{ width:18px; height:18px; }
+  .footer-bottom{ margin-top:26px; font-size:13px; color:var(--ink-soft); opacity:0.7; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .about-grid{ grid-template-columns:1fr; }
+    .about-visual{ aspect-ratio:16/10; }
+    .services-list{ grid-template-columns:1fr 1fr; }
+    .service-card:nth-child(2){ transform:none; }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .step{ border-bottom:1px solid rgba(246,240,229,0.15); padding-bottom:30px; margin-bottom:4px; }
+    .area{ grid-template-columns:1fr; }
+    .area-map{ margin:0 auto; }
+  }
+  @media (max-width:720px){
+    .wrap{ padding:0 20px; }
+    .nav-links{ display:none; }
+    .about, .process, .cta{ margin:0 12px; border-radius:26px; }
+    .about .wrap, .process .wrap{ padding:60px 24px; }
+    .section-head{ flex-direction:column; align-items:flex-start; gap:16px; }
+    .services-list{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .step{ border-right:none; padding-right:0; }
+    section{ padding:80px 0; }
+    .gallery-tile{ width:200px; height:260px; }
+  }
+  @media (max-width:980px){
+    .book-grid{ grid-template-columns:1fr; gap:40px; }
+  }
+  @media (max-width:560px){
+    .book-form{ grid-template-columns:1fr; padding:30px 22px 26px; }
+    .pay-choice{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark">Élara Nail Art</div>
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-word" id="loaderWord">Warming the lamp…</div>
+</div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo-word">ÉLARA <span class="accent">nails</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#area">Area</a>
+      </div>
+      <a class="nav-cta" href="#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow">Home-service nail artistry, Lalitpur</div>
+      <h1>Salon-finish nails, without leaving your couch.</h1>
+      <p class="hero-sub">Custom press-ons, Gel-X, and gel extensions — hand-applied at your home, on your schedule. No studio, no queues, no rushed hands.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#book">
+          Book your set
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="hero-note">Pay with Khalti or eSewa · Questions? @heyelara_01</span>
+      </div>
+    </div>
+    <div class="hero-scroll"><span class="line"></span> Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Gel-X</span><span>Custom Press-Ons</span><span>Gel Extensions</span><span>Home Service</span><span>Lalitpur</span>
+      <span>Gel-X</span><span>Custom Press-Ons</span><span>Gel Extensions</span><span>Home Service</span><span>Lalitpur</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-wrap">
+    <div class="about reveal">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-visual">
+            <img src="assets/about-photo.webp" alt="Élara Nail Art — hand-painted floral and rhinestone nail set">
+          </div>
+          <div class="about-copy">
+            <div class="eyebrow-tag">About Élara</div>
+            <h2>Hi, I'm Elara.</h2>
+            <p>I bring the full nail studio experience to your door — proper prep, real gel systems, and shapes made for your hands, not a catalogue photo. There's no salon to visit and no chairs to wait in. Just careful, unhurried work, wherever you're most comfortable.</p>
+            <div class="about-details">
+              <div class="about-detail"><span class="num">100%</span><span class="lab">Mobile & home-based</span></div>
+              <div class="about-detail"><span class="num">1:1</span><span class="lab">Client at a time</span></div>
+              <div class="about-detail"><span class="num">Lalitpur</span><span class="lab">Currently serving</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow-tag">What I offer</div>
+          <h2>Three ways to a fresh set.</h2>
+        </div>
+        <p>Every appointment is built around your nail shape and lifestyle — pricing shared over DM once I know what you're after.</p>
+      </div>
+      <div class="services-list">
+        <div class="service-card reveal">
+          <div class="service-index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2 2 3 5 3 8.5S13.5 19 12 21c-1.5-2-3-5.5-3-9.5S10 5 12 3z"/></svg></div>
+          <h3>Custom Press-Ons</h3>
+          <p>Hand-shaped and hand-painted to fit your nail beds. Pick a design or bring your own inspiration — no dry time, no long-term commitment.</p>
+          <a class="service-tag" href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener">DM for pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3c1.5 2 2 5 2 8.5S10 19 9 21M15 3c-1.5 2-2 5-2 8.5S14 19 15 21"/></svg></div>
+          <h3>Gel-X Extensions</h3>
+          <p>Lightweight, flexible tips built up with gel for a natural finish. Gentle on your natural nail, with none of the acrylic smell.</p>
+          <a class="service-tag" href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener">DM for pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9M12 9c0-3.5 1.5-5.5 4-6M12 9c0-3.5-1.5-5.5-4-6"/><circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Gel Extensions</h3>
+          <p>Sculpted with gel from tip to length for a strong, glossy set that holds its shape appointment after appointment.</p>
+          <a class="service-tag" href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener">DM for pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="process-wrap">
+    <div class="process reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow-tag">How booking works</div>
+            <h2>From DM to fresh set.</h2>
+          </div>
+          <p>No apps, no accounts — one form, one deposit, one confirmation message.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Request a date</h3>
+            <p>Fill in the booking form with your service, address, and the shape and design you're picturing.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>Pay the deposit</h3>
+            <p>Pay with Khalti or eSewa right on the form. Then I message you to confirm the exact time.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>I come to you</h3>
+            <p>I arrive with a full home-service kit — tools, lamp, and everything sanitized and ready to go.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <h3>Sit back & enjoy</h3>
+            <p>Relax in your own space and walk away with a salon-finish set. No travel required, ever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <div class="wrap book-grid">
+      <div class="book-copy reveal">
+        <div class="eyebrow-tag">Book online</div>
+        <h2>Pick a day, pay the deposit, done.</h2>
+        <p>Tell me where and when, then pay your deposit with Khalti or eSewa. I'll message you to confirm the exact time before I arrive.</p>
+        <p>Not sure which service suits you? Ask on <a href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;">Instagram</a> first.</p>
+        <div class="deposit-note" id="depositNote" hidden>
+          <strong id="depositAmount"></strong>
+          Booking deposit, paid now. The balance for your set is shared over DM once we've agreed on the design.
+        </div>
+      </div>
+
+      <form class="book-form reveal" id="bookForm" novalidate>
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="98XXXXXXXX" autocomplete="tel" required></div>
+        <div class="field full"><label for="f-service">Service</label>
+          <select id="f-service" name="service" required><option value="" disabled selected>Choose a service</option><option>Custom Press-Ons</option><option>Gel-X Extensions</option><option>Gel Extensions</option></select></div>
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required></div>
+        <div class="field"><label for="f-slot">Time of day</label>
+          <select id="f-slot" name="slot" required><option value="" disabled selected>Choose a time</option><option>Morning (9am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–7pm)</option></select></div>
+        <div class="field full"><label for="f-address">Your address in Lalitpur</label><input id="f-address" name="address" type="text" placeholder="Area, street, landmark" autocomplete="street-address" required></div>
+        <div class="field full"><label for="f-notes">Shape, length and design ideas <span style="font-weight:600;opacity:.7;">(optional)</span></label><textarea id="f-notes" name="notes" placeholder="Stiletto, medium length, pink florals…"></textarea></div>
+        <div class="field full">
+          <span class="legend" id="payLegend">Pay deposit with</span>
+          <div class="pay-choice" role="radiogroup" aria-labelledby="payLegend">
+            <div><input type="radio" name="method" id="m-khalti" value="khalti" checked><label class="khalti" for="m-khalti">Khalti</label></div>
+            <div><input type="radio" name="method" id="m-esewa" value="esewa"><label class="esewa" for="m-esewa">eSewa</label></div>
+          </div>
+        </div>
+        <div class="form-foot">
+          <div class="form-error" id="formError" role="alert"></div>
+          <button class="btn-primary" type="submit" id="payBtn">Continue to payment</button>
+          <p class="form-fine">You'll be taken to Khalti or eSewa to pay securely. Your payment details never touch this website.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head gallery-head reveal">
+        <div>
+          <div class="eyebrow-tag">Recent sets</div>
+          <h2>A peek at the work.</h2>
+        </div>
+        <p>The full portfolio lives on Instagram — this is just a taste. Drag to browse.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="gallery-scroll" id="galleryScroll">
+        <div class="gallery-tile"><div class="fill"><img src="assets/gallery-1.webp" alt="Élara Nail Art set — deep red and glitter with star accent" style="width:100%;height:100%;object-fit:cover;"></div></div>
+        <div class="gallery-tile"><div class="fill"><img src="assets/gallery-2.webp" alt="Élara Nail Art set — silver 3D filigree stiletto nails" style="width:100%;height:100%;object-fit:cover;"></div></div>
+        <div class="gallery-tile"><div class="fill"><img src="assets/gallery-3.webp" alt="Élara Nail Art set — leopard print and glitter french tips" style="width:100%;height:100%;object-fit:cover;"></div></div>
+        <div class="gallery-tile"><div class="fill"><img src="assets/gallery-4.webp" alt="Élara Nail Art set — pearl chrome swirl stiletto nails" style="width:100%;height:100%;object-fit:cover;"></div></div>
+        <div class="gallery-tile"><div class="fill"><img src="assets/gallery-5.webp" alt="Élara Nail Art set — gold and pink floral 3D nail art" style="width:100%;height:100%;object-fit:cover;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA -->
+  <section id="area">
+    <div class="wrap area">
+      <div class="area-map reveal">
+        <div class="area-ring r1"></div>
+        <div class="area-ring r2"></div>
+        <div class="area-pin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.6"/></svg>
+          <span>Lalitpur</span>
+        </div>
+      </div>
+      <div class="area-copy reveal">
+        <div class="eyebrow-tag">Where I come to you</div>
+        <h2 style="margin-bottom:20px; font-size:clamp(28px,3vw,38px);">Currently booking home visits across Lalitpur.</h2>
+        <p>Every appointment happens at your place — no studio address, no travel on your end. Not sure if you're in range? Send a DM and ask; I'm always happy to check.</p>
+        <a class="btn-primary" href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener">
+          Ask about your area
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-wrap">
+    <div class="cta reveal">
+      <div class="eyebrow-tag" style="justify-content:center;">Ready when you are</div>
+      <h2>Let's get your next set on the calendar.</h2>
+      <p>Choose your date, pay the deposit with Khalti or eSewa, and I'll confirm your time by message.</p>
+      <a class="btn-primary" href="#book">
+        Book your set
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo-word">ÉLARA <span class="accent">nails</span></a>
+        <div class="footer-tag" style="margin-top:8px;">Home-service nail artistry in Lalitpur.</div>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/heyelara_01" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Élara Nail Art. All appointments by home visit only.</div>
+  </div>
+</footer>
+
+
+<!-- Netlify Forms: records written by the payment functions. Do not remove. -->
+<form name="booking-request" data-netlify="true" hidden>
+  <input name="order_id"><input name="status"><input name="name"><input name="phone"><input name="service"><input name="date"><input name="time_of_day"><input name="address"><input name="notes"><input name="payment_method"><input name="deposit_npr">
+</form>
+<form name="payment-confirmed" data-netlify="true" hidden>
+  <input name="order_id"><input name="payment_method"><input name="reference"><input name="amount_npr">
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ---------- Loader ----------
+  const loaderWords = ["Warming the lamp…", "Prepping the kit…", "Buffing pixels…", "Sealing the top coat…"];
+  let li = 0;
+  const loaderWordEl = document.getElementById('loaderWord');
+  const loaderInterval = setInterval(()=>{
+    li = (li+1) % loaderWords.length;
+    loaderWordEl.textContent = loaderWords[li];
+  }, 420);
+  window.addEventListener('load', ()=>{
+    setTimeout(()=>{
+      document.getElementById('loader').classList.add('hide');
+      clearInterval(loaderInterval);
+    }, 1500);
+  });
+
+  // ---------- Header scroll state ----------
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ---------- Reveal on scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---------- Service card tilt ----------
+  document.querySelectorAll('.service-card').forEach(card=>{
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${y*-8}deg) rotateY(${x*10}deg) translateY(${card.classList.contains('mid')?-18:0}px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'perspective(900px) rotateX(0) rotateY(0)'; });
+  });
+
+  // ---------- Booking form ----------
+  (function(){
+    const form = document.getElementById('bookForm');
+    if(!form) return;
+    const errorEl = document.getElementById('formError');
+    const btn = document.getElementById('payBtn');
+    const dateEl = document.getElementById('f-date');
+    const API = '/.netlify/functions/pay-initiate';
+
+    const fmt = d => d.toISOString().slice(0,10);
+    const min = new Date(); min.setDate(min.getDate()+1);
+    const max = new Date(); max.setDate(max.getDate()+60);
+    dateEl.min = fmt(min); dateEl.max = fmt(max);
+
+    // Deposit comes from the server so it only lives in one place.
+    fetch(API).then(r=>r.json()).then(c=>{
+      if(!c.deposit) return;
+      document.getElementById('depositAmount').textContent = 'Rs ' + c.deposit.toLocaleString('en-IN');
+      document.getElementById('depositNote').hidden = false;
+      btn.textContent = 'Pay Rs ' + c.deposit.toLocaleString('en-IN') + ' deposit';
+    }).catch(()=>{});
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      errorEl.textContent = '';
+      const data = Object.fromEntries(new FormData(form).entries());
+      if(!/^9[78]\d{8}$/.test((data.phone||'').replace(/\s|-/g,''))){
+        errorEl.textContent = 'Enter a 10-digit Nepal mobile number starting with 97 or 98.';
+        document.getElementById('f-phone').focus(); return;
+      }
+      const missing = ['name','service','date','slot','address'].find(k=>!data[k]);
+      if(missing){
+        errorEl.textContent = 'Fill in all the required fields.';
+        form.querySelector('[name='+missing+']').focus(); return;
+      }
+      const original = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Opening ' + (data.method==='esewa'?'eSewa':'Khalti') + '…';
+      try{
+        const res = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+        const out = await res.json();
+        if(!res.ok) throw new Error(out.error || 'Could not start the payment.');
+        try{ sessionStorage.setItem('elara_booking', JSON.stringify({ orderId:out.orderId, name:data.name, service:data.service, date:data.date, slot:data.slot })); }catch(_){}
+        if(out.redirect){ window.location.href = out.redirect; return; }
+        const f = document.createElement('form');
+        f.method = 'POST'; f.action = out.formUrl;
+        Object.entries(out.fields).forEach(([k,v])=>{
+          const i = document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; f.appendChild(i);
+        });
+        document.body.appendChild(f); f.submit();
+      }catch(err){
+        errorEl.textContent = err.message;
+        btn.disabled = false; btn.textContent = original;
+      }
+    });
+  })();
+
+  // ---------- Three.js hero scene ----------
+  (function(){
+    const canvas = document.getElementById('hero-canvas');
+    if(!window.THREE || !canvas) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const heroSection = document.querySelector('.hero');
+    let W = heroSection.clientWidth, H = heroSection.clientHeight;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(W, H);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, W/H, 0.1, 100);
+    camera.position.set(0, 0, 11);
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambient);
+    const key = new THREE.DirectionalLight(0xfff2e2, 1.1);
+    key.position.set(4, 6, 8);
+    scene.add(key);
+    const fill = new THREE.PointLight(0xa9707a, 0.9, 30);
+    fill.position.set(-5, -3, 6);
+    scene.add(fill);
+    const rim = new THREE.PointLight(0xa68a5b, 0.6, 30);
+    rim.position.set(3, -4, -4);
+    scene.add(rim);
+
+    const palette = [0xffffff, 0xf3e6de, 0xa9707a, 0xe9dcc8, 0x8c5a63];
+    const nails = [];
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const positions = [
+      [-3.2, 1.4, 0], [2.6, 2.0, -1.4], [3.6, -1.6, 0.6],
+      [-2.2, -2.0, -0.8], [0.4, 2.7, -2.2], [-0.6, -3.0, 1.2]
+    ];
+
+    positions.forEach((pos, i)=>{
+      const geo = new THREE.SphereGeometry(1, 48, 48);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: palette[i % palette.length],
+        roughness:0.22,
+        metalness:0.05,
+        clearcoat:1,
+        clearcoatRoughness:0.12,
+        reflectivity:0.6
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.scale.set(0.62, 1.55, 0.22);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.rotation.set(
+        (Math.random()-0.5)*0.6,
+        (Math.random()-0.5)*0.6,
+        (Math.random()-0.5)*1.2
+      );
+      const speed = 0.15 + Math.random()*0.2;
+      const floatOffset = Math.random()*Math.PI*2;
+      nails.push({ mesh, speed, floatOffset, baseY:pos[1] });
+      group.add(mesh);
+    });
+
+    let mouseX = 0, mouseY = 0;
+    heroSection.addEventListener('mousemove', (e)=>{
+      const r = heroSection.getBoundingClientRect();
+      mouseX = ((e.clientX - r.left)/r.width - 0.5) * 2;
+      mouseY = ((e.clientY - r.top)/r.height - 0.5) * 2;
+    });
+
+    let t = 0;
+    function animate(){
+      requestAnimationFrame(animate);
+      if(prefersReduced) { renderer.render(scene, camera); return; }
+      t += 0.01;
+      nails.forEach(n=>{
+        n.mesh.rotation.z += n.speed * 0.01;
+        n.mesh.rotation.x += n.speed * 0.004;
+        n.mesh.position.y = n.baseY + Math.sin(t + n.floatOffset) * 0.25;
+      });
+      group.rotation.y += (mouseX*0.4 - group.rotation.y) * 0.03;
+      group.rotation.x += (-mouseY*0.2 - group.rotation.x) * 0.03;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{
+      W = heroSection.clientWidth; H = heroSection.clientHeight;
+      renderer.setSize(W, H);
+      camera.aspect = W/H;
+      camera.updateProjectionMatrix();
+    });
+  })();
+</script>
+
+</body>
+</html>
